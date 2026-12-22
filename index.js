@@ -9,6 +9,7 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:3000',
+        'http://localhost:5173',
     'https://e-commerce-review-frontend-rho.vercel.app' 
   ],
   credentials: true
