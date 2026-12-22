@@ -6,7 +6,14 @@ const dns = require('dns');
 dotenv.config();
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://ecommercereviewfrontend.vercel.app' 
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
