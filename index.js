@@ -8,7 +8,7 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
-  'https://vercel.app'
+  'https://e-commerce-review-frontend-rho.vercel.app'
 ];
 
 app.use((req, res, next) => {
@@ -27,6 +27,7 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json());
+
 
 
 
