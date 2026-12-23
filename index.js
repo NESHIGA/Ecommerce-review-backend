@@ -1,11 +1,10 @@
-
 const express = require('express');
 const mongoose = require('mongoose');
-const cors = require('cors');
 const dotenv = require('dotenv');
 
 dotenv.config();
 const app = express();
+
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
@@ -27,10 +26,8 @@ app.use((req, res, next) => {
   next();
 });
 
-
-app.use(cors(corsOptions));
-app.options(/.*/, cors(corsOptions));
 app.use(express.json());
+
 
 
 const UserSchema = new mongoose.Schema({
