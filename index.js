@@ -447,8 +447,18 @@ app.put('/orders/:orderId', async (req, res) => {
 
 
 
-module.exports = app;
+const PORT = process.env.PORT || 5000;
 
+connectDB()
+  .then(async () => {
+    await initializeAdmin();
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Failed to start server:', err);
+  });
 
 
 
